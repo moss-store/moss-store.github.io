@@ -17,6 +17,9 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Сайт публикуется через **GitHub Pages** из ветки `main` (корень репозитория). После пуша в `main` GitHub пересобирает сайт автоматически за 1–2 минуты.
 
+- Живой сайт: <https://matveynikolaenko090-svg.github.io/moss-store/>
+- Репозиторий: <https://github.com/matveynikolaenko090-svg/moss-store>
+
 ## Что есть
 
 - **iPhone 18 Pro** — конфигуратор: 5 расцветок, размер 6,3″/6,9″, память 256 ГБ / 512 ГБ / 1 ТБ, цена пересчитывается.
