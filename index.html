@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOSS — техника Apple в мрачно-зелёном</title>
+  <meta name="description" content="Локальный демо-магазин техники Apple: iPhone 18 Pro во всех расцветках, вся линейка Apple Watch и новейшие MacBook.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gShadeTop" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#000" stop-opacity=".3"/>
+        <stop offset=".45" stop-color="#000" stop-opacity=".04"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".18"/>
+      </linearGradient>
+      <linearGradient id="gGloss" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".18"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="gBandLight" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity=".09"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="gLens" cx=".36" cy=".3" r=".85">
+        <stop offset="0" stop-color="#537a66"/>
+        <stop offset=".42" stop-color="#18352a"/>
+        <stop offset="1" stop-color="#050b08"/>
+      </radialGradient>
+      <radialGradient id="gScreenGlow" cx=".5" cy=".42" r=".7">
+        <stop offset="0" stop-color="#2b7a54" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#04100a" stop-opacity="1"/>
+      </radialGradient>
+      <linearGradient id="gWall" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0a2419"/>
+        <stop offset=".45" stop-color="#17513a"/>
+        <stop offset="1" stop-color="#06120c"/>
+      </linearGradient>
+      <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="5"/>
+      </filter>
+
+      <symbol id="dev-phone" viewBox="0 0 240 480">
+        <ellipse cx="120" cy="466" rx="80" ry="9" fill="#000" opacity=".5" filter="url(#softBlur)"/>
+        <rect x="9" y="130" width="6" height="34" rx="3" fill="var(--frame,#182720)"/>
+        <rect x="9" y="174" width="6" height="54" rx="3" fill="var(--frame,#182720)"/>
+        <rect x="225" y="150" width="6" height="68" rx="3" fill="var(--frame,#182720)"/>
+        <rect x="14" y="12" width="212" height="452" rx="48" fill="var(--frame,#182720)"/>
+        <rect x="21" y="19" width="198" height="438" rx="42" fill="var(--body,#31503f)"/>
+        <rect x="50" y="19" width="30" height="438" rx="15" fill="url(#gBandLight)" opacity=".5"/>
+        <rect x="21" y="19" width="198" height="438" rx="42" fill="url(#gShadeTop)"/>
+        <path d="M74 21.5 H166" stroke="#fff" stroke-opacity=".2" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="35" y="33" width="112" height="120" rx="34" fill="var(--body2,#263b2f)"/>
+        <rect x="35" y="33" width="112" height="120" rx="34" fill="url(#gGloss)"/>
+        <rect x="35" y="33" width="112" height="120" rx="34" fill="none" stroke="#000" stroke-opacity=".2"/>
+        <g>
+          <circle cx="66" cy="64" r="21" fill="#0b1410"/>
+          <circle cx="66" cy="64" r="21" fill="none" stroke="#fff" stroke-opacity=".1"/>
+          <circle cx="66" cy="64" r="15" fill="url(#gLens)"/>
+          <circle cx="61" cy="58" r="4" fill="#dcf2e6" opacity=".3"/>
+          <circle cx="112" cy="64" r="21" fill="#0b1410"/>
+          <circle cx="112" cy="64" r="21" fill="none" stroke="#fff" stroke-opacity=".1"/>
+          <circle cx="112" cy="64" r="15" fill="url(#gLens)"/>
+          <circle cx="107" cy="58" r="4" fill="#dcf2e6" opacity=".3"/>
+          <circle cx="66" cy="110" r="21" fill="#0b1410"/>
+          <circle cx="66" cy="110" r="21" fill="none" stroke="#fff" stroke-opacity=".1"/>
+          <circle cx="66" cy="110" r="15" fill="url(#gLens)"/>
+          <circle cx="61" cy="104" r="4" fill="#dcf2e6" opacity=".3"/>
+        </g>
+        <circle cx="112" cy="107" r="7" fill="#e8f1ea" opacity=".3"/>
+        <circle cx="112" cy="107" r="3" fill="#fff" opacity=".25"/>
+        <text x="120" y="384" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10" letter-spacing="3.6" fill="#fff" fill-opacity=".22" stroke="#000" stroke-opacity=".18" stroke-width=".4">iPhone</text>
+        <rect x="64" y="412" width="112" height="6" rx="3" fill="#fff" opacity=".05"/>
+      </symbol>
+
+      <symbol id="dev-watch" viewBox="0 0 220 280">
+        <ellipse cx="110" cy="268" rx="56" ry="7" fill="#000" opacity=".45" filter="url(#softBlur)"/>
+        <rect x="74" y="4" width="72" height="96" rx="28" fill="var(--band,#2f3a34)"/>
+        <path d="M74 40 h72 M74 58 h72 M74 76 h72" stroke="#000" stroke-opacity=".16" stroke-width="3"/>
+        <rect x="74" y="180" width="72" height="96" rx="28" fill="var(--band,#2f3a34)"/>
+        <path d="M74 204 h72 M74 222 h72 M74 240 h72" stroke="#000" stroke-opacity=".16" stroke-width="3"/>
+        <rect x="40" y="72" width="140" height="136" rx="46" fill="var(--edge,#454f49)"/>
+        <rect x="47" y="79" width="126" height="122" rx="40" fill="var(--body,#23262a)"/>
+        <rect x="47" y="79" width="126" height="122" rx="40" fill="url(#gShadeTop)"/>
+        <rect x="57" y="89" width="106" height="102" rx="32" fill="#050b08"/>
+        <rect x="57" y="89" width="106" height="102" rx="32" fill="url(#gScreenGlow)" opacity=".3"/>
+        <g transform="rotate(-90 110 138)">
+          <circle cx="110" cy="138" r="30" fill="none" stroke="#63c78e" stroke-opacity=".8" stroke-width="5" stroke-dasharray="146 90" stroke-linecap="round"/>
+          <circle cx="110" cy="138" r="21" fill="none" stroke="#d6f5e3" stroke-opacity=".22" stroke-width="3" stroke-dasharray="96 40"/>
+        </g>
+        <text x="110" y="142" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#d9f7e6" fill-opacity=".85">10:09</text>
+        <path d="M57 108 q44 -14 106 -4 v-15 h-106z" fill="#fff" opacity=".05"/>
+        <rect x="181" y="110" width="9" height="36" rx="4" fill="var(--edge,#454f49)"/>
+        <path d="M182.5 118 v20" stroke="#000" stroke-opacity=".28" stroke-width="1.4"/>
+        <rect x="181" y="158" width="7" height="18" rx="3.5" fill="var(--btn, var(--edge,#454f49))"/>
+      </symbol>
+
+      <symbol id="dev-macbook" viewBox="0 0 460 280">
+        <ellipse cx="230" cy="258" rx="190" ry="9" fill="#000" opacity=".45" filter="url(#softBlur)"/>
+        <rect x="72" y="10" width="316" height="192" rx="14" fill="var(--body2,#1a1d20)"/>
+        <rect x="79" y="17" width="302" height="178" rx="8" fill="#07120c"/>
+        <rect x="79" y="17" width="302" height="178" rx="8" fill="url(#gWall)"/>
+        <path d="M79 152 q88 -66 302 -36 v79 H79z" fill="#0d3423" opacity=".75"/>
+        <circle cx="306" cy="66" r="48" fill="#2f7d57" opacity=".3"/>
+        <rect x="79" y="17" width="302" height="15" fill="#0a1a12" opacity=".92"/>
+        <g fill="#8fb9a4" opacity=".5">
+          <circle cx="94" cy="24.5" r="2"/><circle cx="102" cy="24.5" r="2"/><circle cx="110" cy="24.5" r="2"/>
+        </g>
+        <rect x="214" y="17" width="32" height="10" rx="5" fill="#040907"/>
+        <path d="M79 17 l120 0 -92 178 h-28z" fill="#fff" opacity=".035"/>
+        <path d="M56 198 H404 L434 234 Q439 244 424 244 H36 Q21 244 26 234 Z" fill="var(--body,#2a2e32)"/>
+        <path d="M56 198 H404 L410 207 H50 Z" fill="#fff" opacity=".07"/>
+        <rect x="152" y="213" width="156" height="8" rx="4" fill="#000" opacity=".2"/>
+        <rect x="24" y="240" width="412" height="5" rx="2.5" fill="#000" opacity=".32"/>
+        <rect x="24" y="240" width="412" height="2" rx="1" fill="#fff" opacity=".1"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">К содержимому</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="MOSS, на главную">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">MOSS<em>store</em></span>
+    </a>
+
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#iphone">iPhone</a>
+      <a href="#watch">Watch</a>
+      <a href="#macbook">MacBook</a>
+      <a href="#delivery">Доставка</a>
+    </nav>
+
+    <button class="cart-btn" id="cart-open" type="button" aria-controls="cart" aria-expanded="false">
+      Корзина
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Локальный демо-магазин · Apple</p>
+        <h1>Техника Apple<br><span class="grad">в мрачно-зелёном</span></h1>
+        <p class="lead">iPhone 18 Pro во всех расцветках, вся линейка Apple Watch и новейшие MacBook. Тёмная витрина, честные цены, доставка по России.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#iphone">Смотреть iPhone</a>
+          <a class="btn btn-ghost" href="#macbook">Новые MacBook</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>5</dt><dd>расцветок iPhone 18 Pro</dd></div>
+          <div><dt>7</dt><dd>моделей Watch</dd></div>
+          <div><dt>3</dt><dd>новых MacBook</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-art">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="product-media phone-media hero-phone" style="--body:#31503f;--body2:#263b2f;--frame:#182720">
+          <svg class="device phone" viewBox="0 0 240 480" role="img" aria-label="iPhone 18 Pro, тёмно-зелёный"><use href="#dev-phone"/></svg>
+        </div>
+        <span class="float-chip chip-1">A20 Pro</span>
+        <span class="float-chip chip-2">Титан</span>
+        <span class="float-chip chip-3">5 расцветок</span>
+      </div>
+    </section>
+
+    <!-- IPHONE -->
+    <section class="section" id="iphone">
+      <div class="section-head">
+        <p class="eyebrow">01 — iPhone</p>
+        <h2>iPhone 18 Pro</h2>
+        <p class="section-lead">Титановый корпус, чип A20 Pro и три камеры по 48 Мп. Выберите расцветку, размер экрана и память.</p>
+      </div>
+
+      <div class="product product-showcase" data-product="iphone-18-pro" data-name="iPhone 18 Pro" data-base="129990">
+        <div class="product-media phone-media" style="--body:#31503f;--body2:#263b2f;--frame:#182720">
+          <svg class="device phone" viewBox="0 0 240 480" role="img" aria-label="iPhone 18 Pro"><use href="#dev-phone"/></svg>
+          <span class="media-tag" data-color-label>Тёмно-зелёный</span>
+        </div>
+
+        <div class="product-panel">
+          <div class="panel-block">
+            <div class="panel-label">Цвет <span class="muted" data-color-label>Тёмно-зелёный</span></div>
+            <div class="swatches" role="group" aria-label="Цвет корпуса">
+              <button class="swatch is-active" type="button" data-val="Тёмно-зелёный" data-body="#31503f" data-body2="#263b2f" data-frame="#182720" style="--sw:#31503f" aria-label="Тёмно-зелёный" aria-pressed="true"></button>
+              <button class="swatch" type="button" data-val="Космический чёрный" data-body="#1d2022" data-body2="#2a2e31" data-frame="#101214" style="--sw:#1d2022" aria-label="Космический чёрный" aria-pressed="false"></button>
+              <button class="swatch" type="button" data-val="Серебристый" data-body="#d7dcd8" data-body2="#c2c8c3" data-frame="#9aa39d" style="--sw:#d7dcd8" aria-label="Серебристый" aria-pressed="false"></button>
+              <button class="swatch" type="button" data-val="Песочный" data-body="#d9c9a8" data-body2="#c6b492" data-frame="#a8977a" style="--sw:#d9c9a8" aria-label="Песочный" aria-pressed="false"></button>
+              <button class="swatch" type="button" data-val="Лавандовый" data-body="#b9aecf" data-body2="#a99cc2" data-frame="#857a9d" style="--sw:#b9aecf" aria-label="Лавандовый" aria-pressed="false"></button>
+            </div>
+          </div>
+
+          <div class="panel-block">
+            <div class="panel-label">Размер</div>
+            <div class="chips" role="group" aria-label="Размер экрана">
+              <button class="chip is-active" type="button" data-opt="size" data-val="6,3″" data-delta="0" aria-pressed="true">6,3″</button>
+              <button class="chip" type="button" data-opt="size" data-val="6,9″" data-delta="10000" aria-pressed="false">6,9″</button>
+            </div>
+          </div>
+
+          <div class="panel-block">
+            <div class="panel-label">Память</div>
+            <div class="chips" role="group" aria-label="Объём памяти">
+              <button class="chip is-active" type="button" data-opt="storage" data-val="256 ГБ" data-delta="0" aria-pressed="true">256 ГБ</button>
+              <button class="chip" type="button" data-opt="storage" data-val="512 ГБ" data-delta="20000" aria-pressed="false">512 ГБ</button>
+              <button class="chip" type="button" data-opt="storage" data-val="1 ТБ" data-delta="40000" aria-pressed="false">1 ТБ</button>
+            </div>
+          </div>
+
+          <div class="price-row">
+            <div class="price-wrap">
+              <span class="price" data-price>129 990 ₽</span>
+              <span class="muted small">включая НДС</span>
+            </div>
+            <button class="btn btn-primary" type="button" data-add>В корзину</button>
+          </div>
+
+          <ul class="specs">
+            <li>Чип A20 Pro, 3-нм</li>
+            <li>Дисплей 6,3″ или 6,9″ ProMotion 120 Гц</li>
+            <li>Три камеры 48 Мп, 5-кратный зум</li>
+            <li>Титан, USB-C, до 33 ч видео</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="subhead">Все расцветки</h3>
+      <div class="color-gallery">
+        <button class="color-tile" type="button" data-pick="Тёмно-зелёный" aria-label="Показать iPhone в цвете Тёмно-зелёный">
+          <span class="product-media phone-media mini" style="--body:#31503f;--body2:#263b2f;--frame:#182720">
+            <svg class="device phone" viewBox="0 0 240 480" aria-hidden="true"><use href="#dev-phone"/></svg>
+          </span>
+          <span class="color-tile-name">Тёмно-зелёный</span>
+          <span class="muted small">от 129 990 ₽</span>
+        </button>
+
+        <button class="color-tile" type="button" data-pick="Космический чёрный" aria-label="Показать iPhone в цвете Космический чёрный">
+          <span class="product-media phone-media mini" style="--body:#1d2022;--body2:#2a2e31;--frame:#101214">
+            <svg class="device phone" viewBox="0 0 240 480" aria-hidden="true"><use href="#dev-phone"/></svg>
+          </span>
+          <span class="color-tile-name">Космический чёрный</span>
+          <span class="muted small">от 129 990 ₽</span>
+        </button>
+
+        <button class="color-tile" type="button" data-pick="Серебристый" aria-label="Показать iPhone в цвете Серебристый">
+          <span class="product-media phone-media mini" style="--body:#d7dcd8;--body2:#c2c8c3;--frame:#9aa39d">
+            <svg class="device phone" viewBox="0 0 240 480" aria-hidden="true"><use href="#dev-phone"/></svg>
+          </span>
+          <span class="color-tile-name">Серебристый</span>
+          <span class="muted small">от 129 990 ₽</span>
+        </button>
+
+        <button class="color-tile" type="button" data-pick="Песочный" aria-label="Показать iPhone в цвете Песочный">
+          <span class="product-media phone-media mini" style="--body:#d9c9a8;--body2:#c6b492;--frame:#a8977a">
+            <svg class="device phone" viewBox="0 0 240 480" aria-hidden="true"><use href="#dev-phone"/></svg>
+          </span>
+          <span class="color-tile-name">Песочный</span>
+          <span class="muted small">от 129 990 ₽</span>
+        </button>
+
+        <button class="color-tile" type="button" data-pick="Лавандовый" aria-label="Показать iPhone в цвете Лавандовый">
+          <span class="product-media phone-media mini" style="--body:#b9aecf;--body2:#a99cc2;--frame:#857a9d">
+            <svg class="device phone" viewBox="0 0 240 480" aria-hidden="true"><use href="#dev-phone"/></svg>
+          </span>
+          <span class="color-tile-name">Лавандовый</span>
+          <span class="muted small">от 129 990 ₽</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- WATCH -->
+    <section class="section" id="watch">
+      <div class="section-head">
+        <p class="eyebrow">02 — Watch</p>
+        <h2>Apple Watch</h2>
+        <p class="section-lead">Вся линейка: Series 11, Ultra 3 и SE 3 — все размеры, корпуса и ремешки.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card product" data-product="watch-series-11" data-name="Apple Watch Series 11" data-base="39990">
+          <div class="product-media watch-media" style="--body:#23262a;--band:#2f3a34;--edge:#454f49">
+            <svg class="device watch" viewBox="0 0 220 280" role="img" aria-label="Apple Watch Series 11"><use href="#dev-watch"/></svg>
+          </div>
+          <div class="product-body">
+            <h3>Apple Watch Series 11</h3>
+            <p class="muted">42 или 46 мм · алюминий</p>
+            <div class="chips" role="group" aria-label="Размер корпуса">
+              <button class="chip is-active" type="button" data-opt="size" data-val="42 мм" data-delta="0" aria-pressed="true">42 мм</button>
+              <button class="chip" type="button" data-opt="size" data-val="46 мм" data-delta="2000" aria-pressed="false">46 мм</button>
+            </div>
+            <div class="swatches" role="group" aria-label="Цвет корпуса">
+              <button class="swatch is-active" type="button" data-val="Полночь" data-body="#23262a" data-band="#2f3a34" data-edge="#454f49" style="--sw:#23262a" aria-label="Полночь" aria-pressed="true"></button>
+              <button class="swatch" type="button" data-val="Звёздный свет" data-body="#e2e1db" data-band="#cfcec7" data-edge="#b6b5ae" style="--sw:#e2e1db" aria-label="Звёздный свет" aria-pressed="false"></button>
+              <button class="swatch" type="button" data-val="Розовое золото" data-body="#d9b4a7" data-band="#c9a498" data-edge="#b08d80" style="--sw:#d9b4a7" aria-label="Розовое золото" aria-pressed="false"></button>
+              <button class="swatch" type="button" data-val="Серебро" data-body="#d2d6d2" data-band="#c2c7c3" data-edge="#a9afaa" style="--sw:#d2d6d2" aria-label="Серебро" aria-pressed="false"></button>
+            </div>
+            <div class="price-row">
+              <span class="price" data-price>39 990 ₽</span>
+              <button class="btn btn-add" type="button" data-add>В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card product" data-product="watch-ultra-3" data-name="Apple Watch Ultra 3" data-base="89990">
+          <div class="product-media watch-media" style="--body:#b9b3a5;--band:#2b3a33;--edge:#8d887c;--btn:#e0a13c">
+            <svg class="device watch" viewBox="0 0 220 280" role="img" aria-label="Apple Watch Ultra 3"><use href="#dev-watch"/></svg>
+          </div>
+          <div class="product-body">
+            <h3>Apple Watch Ultra 3</h3>
+            <p class="muted">49 мм · титан</p>
+            <div class="chips" role="group" aria-label="Размер корпуса">
+              <button class="chip is-active" type="button" data-opt="size" data-val="49 мм" data-delta="0" aria-pressed="true">49 мм</button>
+            </div>
+            <div class="swatches" role="group" aria-label="Цвет корпуса">
+              <button class="swatch is-active" type="button" data-val="Натуральный титан" data-body="#b9b3a5" data-band="#2b3a33" data-edge="#8d887c" style="--sw:#b9b3a5" aria-label="Натуральный титан" aria-pressed="true"></button>
+              <button class="swatch" type="button" data-val="Чёрный титан" data-body="#2a2c2e" data-band="#1f2a24" data-edge="#3c4246" style="--sw:#2a2c2e" aria-label="Чёрный титан" aria-pressed="false"></button>
+            </div>
+            <div class="price-row">
+              <span class="price" data-price>89 990 ₽</span>
+              <button class="btn btn-add" type="button" data-add>В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card product" data-product="watch-se-3" data-name="Apple Watch SE 3" data-base="27990">
+          <div class="product-media watch-media" style="--body:#e2e1db;--band:#cfcec7;--edge:#b6b5ae">
+            <svg class="device watch" viewBox="0 0 220 280" role="img" aria-label="Apple Watch SE 3"><use href="#dev-watch"/></svg>
+          </div>
+          <div class="product-body">
+            <h3>Apple Watch SE 3</h3>
+            <p class="muted">40 или 44 мм · алюминий</p>
+            <div class="chips" role="group" aria-label="Размер корпуса">
+              <button class="chip is-active" type="button" data-opt="size" data-val="40 мм" data-delta="0" aria-pressed="true">40 мм</button>
+              <button class="chip" type="button" data-opt="size" data-val="44 мм" data-delta="2000" aria-pressed="false">44 мм</button>
+            </div>
+            <div class="swatches" role="group" aria-label="Цвет корпуса">
+              <button class="swatch is-active" type="button" data-val="Звёздный свет" data-body="#e2e1db" data-band="#cfcec7" data-edge="#b6b5ae" style="--sw:#e2e1db" aria-label="Звёздный свет" aria-pressed="true"></button>
+              <button class="swatch" type="button" data-val="Полночь" data-body="#23262a" data-band="#2f3a34" data-edge="#454f49" style="--sw:#23262a" aria-label="Полночь" aria-pressed="false"></button>
+            </div>
+            <div class="price-row">
+              <span class="price" data-price>27 990 ₽</span>
+              <button class="btn btn-add" type="button" data-add>В корзину</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MACBOOK -->
+    <section class="section" id="macbook">
+      <div class="section-head">
+        <p class="eyebrow">03 — MacBook</p>
+        <h2>Новейшие MacBook</h2>
+        <p class="section-lead">На чипах M5, M5 Pro и M5 Max. Жидкокристаллический дисплей Liquid Retina XDR и до 24 часов работы.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card product" data-product="macbook-pro-14" data-name="MacBook Pro 14″ M5" data-base="199990">
+          <div class="product-media macbook-media" style="--body:#2a2e32;--body2:#1a1d20">
+            <svg class="device macbook" viewBox="0 0 460 280" role="img" aria-label="MacBook Pro 14 дюймов"><use href="#dev-macbook"/></svg>
+          </div>
+          <div class="product-body">
+            <h3>MacBook Pro 14″ M5</h3>
+            <p class="muted">Liquid Retina XDR · 14,2″</p>
+            <div class="chips" role="group" aria-label="Конфигурация">
+              <button class="chip is-active" type="button" data-opt="config" data-val="16 ГБ / 512 ГБ" data-delta="0" aria-pressed="true">16 / 512</button>
+              <button class="chip" type="button" data-opt="config" data-val="24 ГБ / 1 ТБ" data-delta="30000" aria-pressed="false">24 / 1 ТБ</button>
+              <button class="chip" type="button" data-opt="config" data-val="32 ГБ / 2 ТБ" data-delta="70000" aria-pressed="false">32 / 2 ТБ</button>
+            </div>
+            <div class="swatches" role="group" aria-label="Цвет корпуса">
+              <button class="swatch is-active" type="button" data-val="Космический чёрный" data-body="#2a2e32" data-body2="#1a1d20" style="--sw:#2a2e32" aria-label="Космический чёрный" aria-pressed="true"></button>
+              <button class="swatch" type="button" data-val="Серебристый" data-body="#d6dbd7" data-body2="#b9c0bb" style="--sw:#d6dbd7" aria-label="Серебристый" aria-pressed="false"></button>
+            </div>
+            <div class="price-row">
+              <span class="price" data-price>199 990 ₽</span>
+              <button class="btn btn-add" type="button" data-add>В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card product" data-product="macbook-pro-16" data-name="MacBook Pro 16″ M5 Max" data-base="279990">
+          <div class="product-media macbook-media" style="--body:#2a2e32;--body2:#1a1d20">
+            <svg class="device macbook" viewBox="0 0 460 280" role="img" aria-label="MacBook Pro 16 дюймов"><use href="#dev-macbook"/></svg>
+          </div>
+          <div class="product-body">
+            <h3>MacBook Pro 16″ M5 Max</h3>
+            <p class="muted">Liquid Retina XDR · 16,2″</p>
+            <div class="chips" role="group" aria-label="Конфигурация">
+              <button class="chip is-active" type="button" data-opt="config" data-val="36 ГБ / 1 ТБ" data-delta="0" aria-pressed="true">36 / 1 ТБ</button>
+              <button class="chip" type="button" data-opt="config" data-val="48 ГБ / 2 ТБ" data-delta="60000" aria-pressed="false">48 / 2 ТБ</button>
+            </div>
+            <div class="swatches" role="group" aria-label="Цвет корпуса">
+              <button class="swatch is-active" type="button" data-val="Космический чёрный" data-body="#2a2e32" data-body2="#1a1d20" style="--sw:#2a2e32" aria-label="Космический чёрный" aria-pressed="true"></button>
+              <button class="swatch" type="button" data-val="Серебристый" data-body="#d6dbd7" data-body2="#b9c0bb" style="--sw:#d6dbd7" aria-label="Серебристый" aria-pressed="false"></button>
+            </div>
+            <div class="price-row">
+              <span class="price" data-price>279 990 ₽</span>
+              <button class="btn btn-add" type="button" data-add>В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card product" data-product="macbook-air-15" data-name="MacBook Air 15″ M5" data-base="159990">
+          <div class="product-media macbook-media" style="--body:#b9cbd6;--body2:#9fb3c0">
+            <svg class="device macbook" viewBox="0 0 460 280" role="img" aria-label="MacBook Air 15 дюймов"><use href="#dev-macbook"/></svg>
+          </div>
+          <div class="product-body">
+            <h3>MacBook Air 15″ M5</h3>
+            <p class="muted">Liquid Retina · 15,3″ · без вентилятора</p>
+            <div class="chips" role="group" aria-label="Конфигурация">
+              <button class="chip is-active" type="button" data-opt="config" data-val="16 ГБ / 512 ГБ" data-delta="0" aria-pressed="true">16 / 512</button>
+              <button class="chip" type="button" data-opt="config" data-val="24 ГБ / 1 ТБ" data-delta="25000" aria-pressed="false">24 / 1 ТБ</button>
+            </div>
+            <div class="swatches" role="group" aria-label="Цвет корпуса">
+              <button class="swatch is-active" type="button" data-val="Небесно-голубой" data-body="#b9cbd6" data-body2="#9fb3c0" style="--sw:#b9cbd6" aria-label="Небесно-голубой" aria-pressed="true"></button>
+              <button class="swatch" type="button" data-val="Серебристый" data-body="#d6dbd7" data-body2="#b9c0bb" style="--sw:#d6dbd7" aria-label="Серебристый" aria-pressed="false"></button>
+              <button class="swatch" type="button" data-val="Полночь" data-body="#23262a" data-body2="#2a2e31" style="--sw:#23262a" aria-label="Полночь" aria-pressed="false"></button>
+            </div>
+            <div class="price-row">
+              <span class="price" data-price>159 990 ₽</span>
+              <button class="btn btn-add" type="button" data-add>В корзину</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DELIVERY -->
+    <section class="section" id="delivery">
+      <div class="section-head">
+        <p class="eyebrow">04 — Сервис</p>
+        <h2>Доставка и сервис</h2>
+        <p class="section-lead">Проверка при получении, гарантия 1 год и возврат в течение 14 дней.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card info-card">
+          <span class="info-num" aria-hidden="true">01</span>
+          <h3>Самовывоз</h3>
+          <p>Заберите заказ в шоуруме через 1 час после оформления. Проверим устройство вместе с вами.</p>
+          <p class="muted small">Москва, Мшистая улица, 12</p>
+        </article>
+        <article class="card info-card">
+          <span class="info-num" aria-hidden="true">02</span>
+          <h3>Курьер по городу</h3>
+          <p>Доставка в день заказа до 23:00. Курьер привезёт терминал для оплаты и поможет с настройкой.</p>
+          <p class="muted small">Бесплатно при заказе от 50 000 ₽</p>
+        </article>
+        <article class="card info-card">
+          <span class="info-num" aria-hidden="true">03</span>
+          <h3>По России</h3>
+          <p>СДЭК и Почта России, 2–5 дней. Страховка на полную стоимость входит в доставку.</p>
+          <p class="muted small">От 490 ₽</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="brand" href="#top" aria-label="MOSS, на главную">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">MOSS<em>store</em></span>
+      </a>
+      <p class="footer-note">Техника Apple в мрачно-зелёном. Локальный демо-проект: не является магазином, оплата не подключена. Характеристики и цены вымышлены.</p>
+    </div>
+    <div class="footer-bottom">
+      <span class="muted small">© 2026 MOSS store</span>
+      <span class="muted small">Сделано локально · HTML, CSS, JavaScript</span>
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="overlay" hidden></div>
+
+  <aside class="cart-drawer" id="cart" aria-label="Корзина" aria-hidden="true">
+    <div class="cart-head">
+      <h2>Корзина</h2>
+      <button class="icon-btn" id="cart-close" type="button" aria-label="Закрыть корзину">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <p class="cart-empty" id="cart-empty">Пока пусто. Добавьте что-нибудь из витрины.</p>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Итого</span><strong id="cart-total">0 ₽</strong></div>
+      <button class="btn btn-primary btn-block" id="checkout" type="button">Оформить заказ</button>
+      <p class="muted small" id="checkout-note">Демо-режим: оплата не подключена.</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
