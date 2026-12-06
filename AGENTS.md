@@ -7,8 +7,8 @@
 
 ## Ссылки
 
-- **Живой сайт:** https://matveynikolaenko090-svg.github.io/moss-store/
-- **Репозиторий:** https://github.com/matveynikolaenko090-svg/moss-store
+- **Живой сайт:** https://moss-store.github.io/
+- **Репозиторий:** https://github.com/moss-store/moss-store.github.io
 - Локально: http://127.0.0.1:8765/
 
 ## Публикация

@@ -17,8 +17,8 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Сайт публикуется через **GitHub Pages** из ветки `main` (корень репозитория). После пуша в `main` GitHub пересобирает сайт автоматически за 1–2 минуты.
 
-- Живой сайт: <https://matveynikolaenko090-svg.github.io/moss-store/>
-- Репозиторий: <https://github.com/matveynikolaenko090-svg/moss-store>
+- Живой сайт: <https://moss-store.github.io/>
+- Репозиторий: <https://github.com/moss-store/moss-store.github.io>
 
 ## Что есть
 
