@@ -302,4 +302,82 @@
   }
 
   renderCart();
+
+  /* ---------- Motion: reveals, parallax, header ---------- */
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const docEl = document.documentElement;
+  const headerEl = document.querySelector(".site-header");
+  const heroArt = document.querySelector(".hero-art");
+  const heroCopy = document.querySelector(".hero-copy");
+
+  let scrollTicking = false;
+
+  function onScroll() {
+    const y = window.scrollY;
+
+    if (headerEl) headerEl.classList.toggle("is-scrolled", y > 12);
+
+    if (!reduceMotion.matches && y < window.innerHeight * 1.5) {
+      if (heroArt) heroArt.style.transform = "translate3d(0," + (-y * 0.08).toFixed(1) + "px,0)";
+      if (heroCopy) heroCopy.style.transform = "translate3d(0," + (y * 0.03).toFixed(1) + "px,0)";
+    } else {
+      if (heroArt) heroArt.style.transform = "";
+      if (heroCopy) heroCopy.style.transform = "";
+    }
+
+    scrollTicking = false;
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true }
+  );
+  onScroll();
+
+  if (!reduceMotion.matches && "IntersectionObserver" in window) {
+    docEl.classList.add("js");
+
+    const targets = Array.from(
+      document.querySelectorAll(".section-head, .product-showcase, .card, .color-tile")
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+
+    targets.forEach((el) => {
+      const siblings = Array.from(el.parentElement.children).filter((c) =>
+        c.classList.contains("reveal")
+      );
+      const index = siblings.length;
+      el.classList.add("reveal");
+      el.style.setProperty("--reveal-delay", Math.min(index, 4) * 70 + "ms");
+
+      el.addEventListener(
+        "animationend",
+        () => {
+          el.classList.remove("reveal", "is-visible");
+          el.style.removeProperty("--reveal-delay");
+        },
+        { once: true }
+      );
+
+      observer.observe(el);
+    });
+  }
 })();

@@ -100,6 +100,14 @@ button {
   background: rgba(7, 12, 9, 0.72);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
+  transition: padding 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.site-header.is-scrolled {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: rgba(7, 12, 9, 0.9);
+  border-bottom-color: var(--line-strong);
 }
 
 .brand {
@@ -196,7 +204,7 @@ main { overflow-x: clip; }
 }
 
 .hero h1 {
-  font-size: clamp(2.5rem, 5.4vw, 4.35rem);
+  font-size: clamp(2.1rem, 4.7vw, 4.2rem);
   margin-bottom: 22px;
 }
 
@@ -736,6 +744,32 @@ main { overflow-x: clip; }
   transition: opacity 0.25s, transform 0.25s;
 }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Motion ---------- */
+
+.js .reveal {
+  opacity: 0;
+}
+
+.js .reveal.is-visible {
+  animation: reveal-in 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) var(--reveal-delay, 0ms) both;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-art,
+.hero-copy {
+  will-change: transform;
+}
 
 /* ---------- Responsive ---------- */
 
