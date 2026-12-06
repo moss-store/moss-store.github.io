@@ -380,4 +380,52 @@
       observer.observe(el);
     });
   }
+
+  /* ---------- 3D tilt on product cards ---------- */
+
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  if (finePointer.matches && !reduceMotion.matches) {
+    document.querySelectorAll(".card.product").forEach((card) => {
+      let pending = null;
+      let frame = 0;
+
+      function applyTilt() {
+        frame = 0;
+        if (!pending) return;
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const px = Math.min(Math.max((pending.x - rect.left) / rect.width, 0), 1);
+        const py = Math.min(Math.max((pending.y - rect.top) / rect.height, 0), 1);
+
+        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+
+        const rotateX = (0.5 - py) * 6;
+        const rotateY = (px - 0.5) * 8;
+
+        card.style.transform =
+          "perspective(900px) rotateX(" + rotateX.toFixed(2) + "deg)" +
+          " rotateY(" + rotateY.toFixed(2) + "deg) translateY(-4px)";
+      }
+
+      card.addEventListener("pointerenter", () => card.classList.add("is-tilting"));
+
+      card.addEventListener(
+        "pointermove",
+        (event) => {
+          pending = { x: event.clientX, y: event.clientY };
+          if (!frame) frame = requestAnimationFrame(applyTilt);
+        },
+        { passive: true }
+      );
+
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("is-tilting");
+        card.style.transform = "";
+        pending = null;
+      });
+    });
+  }
 })();
