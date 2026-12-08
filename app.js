@@ -66,6 +66,12 @@
         swatch.setAttribute("aria-pressed", "true");
 
         if (media) {
+          const photo = media.querySelector("img.product-photo");
+          if (photo && swatch.dataset.img) {
+            photo.src = swatch.dataset.img;
+            photo.alt = (card.dataset.name || "Товар") + ", " + swatch.dataset.val;
+          }
+
           ["body", "body2", "frame", "band", "edge"].forEach((name) => {
             const value = swatch.dataset[name];
             if (value) media.style.setProperty("--" + name, value);

@@ -385,6 +385,32 @@ main { overflow-x: clip; }
 .watch { width: min(100%, 168px); height: auto; }
 .macbook { width: 100%; height: auto; }
 
+/* Real product photography */
+.product-photo {
+  width: auto;
+  max-width: 100%;
+  max-height: 360px;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 36px rgba(0, 0, 0, 0.55));
+}
+.product-showcase .product-photo { max-height: 470px; }
+.hero-photo { max-height: 500px; }
+.watch-photo { max-height: 250px; }
+.phone-photo { max-height: 360px; }
+
+.color-line {
+  margin-top: -2px;
+  line-height: 1.45;
+}
+
+.specs.compact {
+  font-size: 0.82rem;
+  gap: 8px;
+  padding-top: 14px;
+}
+
 .product-media .media-tag {
   position: absolute;
   left: 16px;
@@ -576,6 +602,42 @@ main { overflow-x: clip; }
   min-height: 240px;
 }
 
+.card.product .macbook-media {
+  padding: 0;
+  background: #f5f5f7;
+  min-height: 0;
+}
+
+.card.product .watch-media {
+  padding: 0;
+  background: #ffffff;
+  min-height: 0;
+}
+
+.watch-media .watch-photo {
+  width: 100%;
+  max-width: none;
+  height: 232px;
+  max-height: none;
+  object-fit: contain;
+  filter: none;
+}
+
+.macbook-media .macbook-photo {
+  width: 100%;
+  max-width: none;
+  height: 232px;
+  max-height: none;
+  object-fit: cover;
+  filter: none;
+  border-radius: 0;
+}
+
+.macbook-media.air-media .air-photo {
+  object-fit: contain;
+  padding: 16px;
+}
+
 .product-body { display: grid; gap: 14px; padding: 22px; }
 
 .product-body h3 { font-size: 1.12rem; letter-spacing: -0.01em; }
@@ -606,6 +668,13 @@ main { overflow-x: clip; }
 
 .phone-media.mini { padding: 0; background: none; border: 0; }
 .phone-media.mini .device { width: 74px; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5)); }
+.phone-media.mini img {
+  width: 92px;
+  height: auto;
+  max-height: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
+}
 
 .color-tile-name { font-size: 0.86rem; margin-top: 8px; text-align: center; }
 
