@@ -66,6 +66,10 @@
         swatch.setAttribute("aria-pressed", "true");
 
         if (media) {
+          if (swatch.dataset.tint) {
+            card.style.setProperty("--tint", swatch.dataset.tint);
+          }
+
           const photo = media.querySelector("img.product-photo");
           if (photo && swatch.dataset.img) {
             photo.src = swatch.dataset.img;
